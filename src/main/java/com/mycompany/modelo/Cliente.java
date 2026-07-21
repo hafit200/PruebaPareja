@@ -8,7 +8,7 @@ package com.mycompany.modelo;
  *
  * @author Asus
  */
-public class Cliente {
+public abstract class Cliente {
     private int id;
     private String nombre;
     private String email;
@@ -60,4 +60,6 @@ public class Cliente {
     public void calcularDescuento(){
         
     }
+    
+    public abstract double calcularDescuento(double subtotal);
 }

@@ -8,12 +8,28 @@ package com.mycompany.modelo;
  *
  * @author Asus
  */
-public class ClienteVip {
+public class ClienteVip extends Cliente {
+    private double porcentajeFidelidad;
 
     public ClienteVip() {
     }
-    
-    public void calcularDescuento(){
-        
+
+    public ClienteVip(double porcentajeFidelidad) {
+        this.porcentajeFidelidad = porcentajeFidelidad;
     }
+
+    public ClienteVip(double porcentajeFidelidad, int id, String nombre, String email, String telefono) {
+        super(id, nombre, email, telefono);
+        this.porcentajeFidelidad = porcentajeFidelidad;
+    }
+    
+    
+    @Override
+    public double calcularDescuento(double subtotal) {
+        return subtotal * (porcentajeFidelidad / 100.0);
+    }
+
+    public double getPorcentajeFidelidad() { return porcentajeFidelidad; }
+
+  
 }

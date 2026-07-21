@@ -16,4 +16,13 @@ public class ClienteRegular extends Cliente{
     public void CalcularDescuento(){
         
     }
+    
+    //Metodo calcualar descuento
+    @Override
+    public double calcularDescuento(double subtotal) {
+        if (subtotal > 1000.00) {
+            return subtotal * 0.05;
+        }
+        return 0.0;
+    }
 }
